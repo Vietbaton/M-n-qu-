@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hộp Quà Bất Ngờ</title>
+    <style>
+        :root {
+            --primary-color: #ff4757;
+            --secondary-color: #ff6b81;
+            --ribbon-color: #f1c40f;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #2f3542, #2f3640);
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Hiệu ứng nền lấp lánh */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* Container chính của hộp quà */
+        .gift-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gift-container:hover {
+            transform: scale(1.05);
+        }
+
+        /* Thân hộp quà */
+        .box-body {
+            width: 200px;
+            height: 150px;
+            background-color: var(--primary-color);
+            position: relative;
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Nắp hộp quà */
+        .box-lid {
+            width: 220px;
+            height: 50px;
+            background-color: var(--primary-color);
+            position: absolute;
+            top: -50px;
+            left: -10px;
+            border-radius: 5px;
+            z-index: 2;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Ruy băng */
+        .ribbon-v {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 100%;
+            background-color: var(--ribbon-color);
+        }
+
+        .ribbon-h {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background-color: var(--ribbon-color);
+        }
+
+        /* Dòng chữ ẩn bên trong */
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: max-content;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 0 10px #fff, 0 0 20px var(--secondary-color);
+            opacity: 0;
+            transition: all 1s ease 0.5s;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Trạng thái khi mở quà */
+        .gift-container.open .box-lid {
+            transform: translateY(-120px) rotate(-15deg);
+            opacity: 0;
+        }
+
+        .gift-container.open .message {
+            opacity: 1;
+            transform: translate(-50%, -250%);
+            z-index: 10;
+        }
+
+        /* Hiệu ứng pháo hoa giấy đơn giản */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f1c40f;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        @keyframes fireworks {
+            0% { transform: translate(0, 0); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="gift-container" onclick="openGift()">
+        <div class="box-lid">
+            <div class="ribbon-v"></div>
+            <div class="ribbon-h"></div>
+        </div>
+        <div class="box-body">
+            <div class="ribbon-v"></div>
+        </div>
+        <div class="message" id="msg">Chúc mừng! địt mả cha nhà mày</div>
+    </div>
+
+    <script>
+        function openGift() {
+            const container = document.querySelector('.gift-container');
+            if (!container.classList.contains('open')) {
+                container.classList.add('open');
+                createConfetti();
+            }
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Random hướng bay
+                const x = (Math.random() - 0.5) * 400 + 'px';
+                const y = (Math.random() - 0.5) * 400 + 'px';
+                
+                confetti.style.setProperty('--x', x);
+                confetti.style.setProperty('--y', y);
+                confetti.style.left = '50%';
+                confetti.style.top = '50%';
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                confetti.style.animation = 'fireworks 1s ease-out forwards';
+                
+                document.body.appendChild(confetti);
+                
+                // Xóa confetti sau khi chạy xong
+                setTimeout(() => confetti.remove(), 1000);
+            }
+        }
+    </script>
+</body>
+</html>
